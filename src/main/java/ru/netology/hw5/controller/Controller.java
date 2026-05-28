@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 public class Controller {
+
     private final Service service;
 
     public Controller(Service service) {
@@ -19,7 +20,7 @@ public class Controller {
 
     @GetMapping("/persons/by-city")
     @ResponseBody
-    public List<Person> getProduct(@RequestParam("city") String city) {
+    public List<Person> getPersonsByCity(@RequestParam("city") String city) {
         return service.getPersonsByCity(city);
     }
 }
