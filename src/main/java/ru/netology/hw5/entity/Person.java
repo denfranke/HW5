@@ -6,10 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 
 @Getter
@@ -17,19 +14,21 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "persons")
 @Entity
+@Table(name = "persons")
 public class Person implements Serializable {
 
     @Id
-    @Column(name = "name")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Id
-    @Column(name = "surname")
+    @Column(name = "surname", nullable = false)
     private String surname;
 
-    @Id
     @Column(name = "age")
     private int age;
 
@@ -37,5 +36,5 @@ public class Person implements Serializable {
     private int phoneNumber;
 
     @Column(name = "city_of_living")
-    private String cityOfLiving;
+    private String city;
 }
